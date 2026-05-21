@@ -10,9 +10,12 @@ public static class HeureVocale
 
     public static string Traduire(DateTime dt)
     {
-        int h = dt.Hour;
-        string mot = Chiffres[h];
+        return $"{MotHeure(dt.Hour)} du matin";
+    }
+
+    private static string MotHeure(int h)
+    {
         string unite = h == 1 ? "heure" : "heures";
-        return $"{mot} {unite} du matin";
+        return $"{Chiffres[h]} {unite}";
     }
 }
