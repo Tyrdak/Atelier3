@@ -20,4 +20,12 @@ public class HeureVocaleTest
 
         Assert.AreEqual("une heure du matin", resultat);
     }
+
+    [TestMethod]
+    public void Traduire_14h00_RetourneDeuxHeuresDeLApresMidi()
+    {
+        var resultat = HeureVocale.Traduire(new DateTime(2026, 1, 1, 14, 0, 0));
+
+        Assert.AreEqual("deux heures de l'après-midi", resultat);
+    }
 }
