@@ -8,10 +8,28 @@ public static class HeureVocale
         "six", "sept", "huit", "neuf", "dix", "onze"
     };
 
+    private static readonly Dictionary<int, string> MinutesPremiere = new()
+    {
+        { 5,  "cinq" },
+        { 10, "dix" },
+    };
+
     public static string Traduire(DateTime dt)
     {
         int h = dt.Hour;
-        return CasSpecial(h) ?? $"{MotHeure(HeureSur12(h))} {Periode(h)}";
+        int m = dt.Minute;
+
+        string prefixe = CasSpecial(h) ?? $"{MotHeure(HeureSur12(h))} {Periode(h)}";
+
+        if (m == 0)
+        {
+            return prefixe;
+        }
+
+        string motMin = MinutesPremiere[m];
+        return CasSpecial(h) != null
+            ? $"{CasSpecial(h)} {motMin}"
+            : $"{MotHeure(HeureSur12(h))} {motMin} {Periode(h)}";
     }
 
     private static string? CasSpecial(int h)
