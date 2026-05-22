@@ -44,4 +44,12 @@ public class HeureVocaleTest
 
         Assert.AreEqual("minuit", resultat);
     }
+
+    [TestMethod]
+    public void Traduire_12h10_RetourneMidiDix()
+    {
+        var resultat = HeureVocale.Traduire(new DateTime(2026, 1, 1, 12, 10, 0));
+
+        Assert.AreEqual("midi dix", resultat);
+    }
 }
