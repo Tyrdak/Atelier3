@@ -12,6 +12,8 @@ public static class HeureVocale
     {
         { 5,  "cinq" },
         { 10, "dix" },
+        { 20, "vingt" },
+        { 25, "vingt-cinq" },
     };
 
     public static string Traduire(DateTime dt)
