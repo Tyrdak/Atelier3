@@ -11,6 +11,8 @@ public static class HeureVocale
     public static string Traduire(DateTime dt)
     {
         int h = dt.Hour;
+        if (h == 12) return "midi";
+        if (h == 0) return "minuit";
         int heureAffichee = h >= 13 ? h - 12 : h;
         return $"{MotHeure(heureAffichee)} {Periode(h)}";
     }
