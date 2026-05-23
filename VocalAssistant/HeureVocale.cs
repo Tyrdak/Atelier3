@@ -28,6 +28,12 @@ public static class HeureVocale
             return cas ?? $"{MotHeure(HeureSur12(h))} {Periode(h)}";
         }
 
+        if (m == 45)
+        {
+            int hSuivant = HeureSur12(h) + 1;
+            return $"{MotHeure(hSuivant)} moins le quart {Periode(h)}";
+        }
+
         string motMin = MinutesPremiere[m];
         return cas != null
             ? $"{cas} {motMin}"
