@@ -12,6 +12,7 @@ public static class HeureVocale
     {
         { 5,  "cinq" },
         { 10, "dix" },
+        { 15, "et quart" },
         { 20, "vingt" },
         { 25, "vingt-cinq" },
     };
