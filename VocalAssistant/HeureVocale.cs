@@ -21,17 +21,16 @@ public static class HeureVocale
     {
         int h = dt.Hour;
         int m = dt.Minute;
-
-        string prefixe = CasSpecial(h) ?? $"{MotHeure(HeureSur12(h))} {Periode(h)}";
+        string? cas = CasSpecial(h);
 
         if (m == 0)
         {
-            return prefixe;
+            return cas ?? $"{MotHeure(HeureSur12(h))} {Periode(h)}";
         }
 
         string motMin = MinutesPremiere[m];
-        return CasSpecial(h) != null
-            ? $"{CasSpecial(h)} {motMin}"
+        return cas != null
+            ? $"{cas} {motMin}"
             : $"{MotHeure(HeureSur12(h))} {motMin} {Periode(h)}";
     }
 
