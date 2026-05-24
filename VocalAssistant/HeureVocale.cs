@@ -40,7 +40,11 @@ public static class HeureVocale
         if (m > 30)
         {
             int hSuivant24 = (h + 1) % 24;
-            return HeureAvecPeriode(hSuivant24, MinutesDeuxieme[m]);
+            string motMin2 = MinutesDeuxieme[m];
+            string? casSuivant = CasSpecial(hSuivant24);
+            return casSuivant != null
+                ? $"{casSuivant} {motMin2}"
+                : HeureAvecPeriode(hSuivant24, motMin2);
         }
 
         string motMin = MinutesPremiere[m];
