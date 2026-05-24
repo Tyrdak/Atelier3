@@ -76,4 +76,12 @@ public class HeureVocaleTest
 
         Assert.AreEqual("neuf heures moins le quart du matin", resultat);
     }
+
+    [TestMethod]
+    public void Traduire_12h35_RetourneUneHeureMoinsVingtCinqDeLApresMidi()
+    {
+        var resultat = HeureVocale.Traduire(new DateTime(2026, 1, 1, 12, 35, 0));
+
+        Assert.AreEqual("une heure moins vingt-cinq de l'après-midi", resultat);
+    }
 }
