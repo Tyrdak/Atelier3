@@ -34,20 +34,25 @@ public static class HeureVocale
 
         if (m == 0)
         {
-            return cas ?? $"{MotHeure(HeureSur12(h))} {Periode(h)}";
+            return cas ?? HeureAvecPeriode(h);
         }
 
         if (m > 30)
         {
             int hSuivant24 = (h + 1) % 24;
-            string motMin2 = MinutesDeuxieme[m];
-            return $"{MotHeure(HeureSur12(hSuivant24))} {motMin2} {Periode(hSuivant24)}";
+            return HeureAvecPeriode(hSuivant24, MinutesDeuxieme[m]);
         }
 
         string motMin = MinutesPremiere[m];
         return cas != null
             ? $"{cas} {motMin}"
-            : $"{MotHeure(HeureSur12(h))} {motMin} {Periode(h)}";
+            : HeureAvecPeriode(h, motMin);
+    }
+
+    private static string HeureAvecPeriode(int h, string? milieu = null)
+    {
+        string mid = milieu == null ? "" : $" {milieu}";
+        return $"{MotHeure(HeureSur12(h))}{mid} {Periode(h)}";
     }
 
     private static string? CasSpecial(int h)
