@@ -17,6 +17,15 @@ public static class HeureVocale
         { 25, "vingt-cinq" },
     };
 
+    private static readonly Dictionary<int, string> MinutesDeuxieme = new()
+    {
+        { 35, "moins vingt-cinq" },
+        { 40, "moins vingt" },
+        { 45, "moins le quart" },
+        { 50, "moins dix" },
+        { 55, "moins cinq" },
+    };
+
     public static string Traduire(DateTime dt)
     {
         int h = dt.Hour;
@@ -28,10 +37,11 @@ public static class HeureVocale
             return cas ?? $"{MotHeure(HeureSur12(h))} {Periode(h)}";
         }
 
-        if (m == 45)
+        if (m > 30)
         {
-            int hSuivant = HeureSur12(h) + 1;
-            return $"{MotHeure(hSuivant)} moins le quart {Periode(h)}";
+            int hSuivant24 = (h + 1) % 24;
+            string motMin2 = MinutesDeuxieme[m];
+            return $"{MotHeure(HeureSur12(hSuivant24))} {motMin2} {Periode(hSuivant24)}";
         }
 
         string motMin = MinutesPremiere[m];
