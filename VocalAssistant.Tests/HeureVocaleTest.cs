@@ -92,4 +92,12 @@ public class HeureVocaleTest
 
         Assert.AreEqual("midi moins le quart", resultat);
     }
+
+    [TestMethod]
+    public void Traduire_12h04_RetourneMidiCinqAUneMinutePres()
+    {
+        var resultat = HeureVocale.Traduire(new DateTime(2026, 1, 1, 12, 4, 0));
+
+        Assert.AreEqual("midi cinq à une minute près", resultat);
+    }
 }
