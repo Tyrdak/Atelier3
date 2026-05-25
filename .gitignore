@@ -3,3 +3,8 @@ obj/
 .vs/
 *.user
 .DS_Store
+
+# Outils locaux (ruflo)
+ruvector.db
+agentdb.rvf
+agentdb.rvf.lock
