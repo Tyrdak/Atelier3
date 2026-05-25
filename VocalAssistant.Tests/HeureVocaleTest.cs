@@ -100,4 +100,12 @@ public class HeureVocaleTest
 
         Assert.AreEqual("midi cinq à une minute près", resultat);
     }
+
+    [TestMethod]
+    public void Traduire_8h48_RetourneNeufHeuresMoinsDixDuMatinADeuxMinutesPres()
+    {
+        var resultat = HeureVocale.Traduire(new DateTime(2026, 1, 1, 8, 48, 0));
+
+        Assert.AreEqual("neuf heures moins dix du matin à deux minutes près", resultat);
+    }
 }
