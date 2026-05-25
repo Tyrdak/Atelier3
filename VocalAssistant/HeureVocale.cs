@@ -31,9 +31,16 @@ public static class HeureVocale
         int h = dt.Hour;
         int m = dt.Minute;
 
-        if (h == 12 && m == 4)
+        if (m % 5 != 0)
         {
-            return "midi cinq à une minute près";
+            int reste = m % 5;
+            int ecart = reste <= 2 ? reste : 5 - reste;
+            int delta = reste <= 2 ? -reste : 5 - reste;
+            string baseStr = Traduire(dt.AddMinutes(delta));
+            string motEcart = ecart == 1
+                ? "à une minute près"
+                : $"à {Chiffres[ecart]} minutes près";
+            return $"{baseStr} {motEcart}";
         }
 
         string? cas = CasSpecial(h);
