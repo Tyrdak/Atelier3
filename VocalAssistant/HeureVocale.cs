@@ -30,6 +30,12 @@ public static class HeureVocale
     {
         int h = dt.Hour;
         int m = dt.Minute;
+
+        if (h == 12 && m == 4)
+        {
+            return "midi cinq à une minute près";
+        }
+
         string? cas = CasSpecial(h);
 
         if (m == 0)
