@@ -31,16 +31,10 @@ public static class HeureVocale
         int h = dt.Hour;
         int m = dt.Minute;
 
-        if (m % 5 != 0)
+        int reste = m % 5;
+        if (reste != 0)
         {
-            int reste = m % 5;
-            int ecart = reste <= 2 ? reste : 5 - reste;
-            int delta = reste <= 2 ? -reste : 5 - reste;
-            string baseStr = Traduire(dt.AddMinutes(delta));
-            string motEcart = ecart == 1
-                ? "à une minute près"
-                : $"à {Chiffres[ecart]} minutes près";
-            return $"{baseStr} {motEcart}";
+            return AvecApproximation(dt, reste);
         }
 
         string? cas = CasSpecial(h);
@@ -70,6 +64,15 @@ public static class HeureVocale
     {
         string mid = milieu == null ? "" : $" {milieu}";
         return $"{MotHeure(HeureSur12(h))}{mid} {Periode(h)}";
+    }
+
+    private static string AvecApproximation(DateTime dt, int reste)
+    {
+        int delta = reste <= 2 ? -reste : 5 - reste;
+        int ecart = Math.Abs(delta);
+        string baseStr = Traduire(dt.AddMinutes(delta));
+        string mot = ecart == 1 ? "une minute" : $"{Chiffres[ecart]} minutes";
+        return $"{baseStr} à {mot} près";
     }
 
     private static string? CasSpecial(int h)
